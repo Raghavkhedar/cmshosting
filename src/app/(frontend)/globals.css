@@ -44,7 +44,13 @@
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
   --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-dm-sans);
+
+  --color-brand: #1c85ed;
+  --color-brand-deep: #1466c4;
+  --color-charcoal: #231f20;
+  --color-paper: #f5f2ea;
+  --color-terracotta: #b66d52;
 }
 
 @layer utilities {
