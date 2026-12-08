@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { DestinationHero } from '../../blocks/DestinationHero/config'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
@@ -72,7 +73,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero],
               required: true,
               admin: {
                 initCollapsed: true,
