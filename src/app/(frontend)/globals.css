@@ -52,6 +52,7 @@
   --color-paper: #f5f2ea;
   --color-terracotta: #b66d52;
   --color-graphite: #5d5a52;
+  --color-sand: #ece6d9;
 }
 
 @layer utilities {

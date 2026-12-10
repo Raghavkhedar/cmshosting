@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { DestinationHero } from '../../blocks/DestinationHero/config'
 import { DestinationIntro } from '../../blocks/DestinationIntro/config'
 import { DestinationNav } from '@/blocks/DestinationNav/config';
+import { DestinationRegions } from '@/blocks/DestinationRegions/config';
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
@@ -76,7 +77,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero, DestinationIntro, DestinationNav],
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero, DestinationIntro, DestinationNav, DestinationRegions],
               required: true,
               admin: {
                 initCollapsed: true,

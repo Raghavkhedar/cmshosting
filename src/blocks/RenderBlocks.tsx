@@ -5,6 +5,7 @@ import type { Page } from '@/payload-types'
 import {DestinationHeroBlock} from '@/blocks/DestinationHero/Component'
 import { DestinationIntroBlock } from '@/blocks/DestinationIntro/Component'
 import { DestinationNavBlock } from '@/blocks/DestinationNav/Component'
+import { DestinationRegionsBlock } from '@/blocks/DestinationRegions/Component'
 
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
@@ -21,6 +22,7 @@ const blockComponents = {
   destinationHero: DestinationHeroBlock,
   destinationIntro: DestinationIntroBlock,
   destinationNav: DestinationNavBlock,
+  destinationRegions: DestinationRegionsBlock,
 }
 
 export const RenderBlocks: React.FC<{

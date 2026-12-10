@@ -210,6 +210,7 @@ export interface Page {
     | DestinationHeroBlock
     | DestinationIntroBlock
     | DestinationNavBlock
+    | DestinationRegionsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -864,6 +865,28 @@ export interface DestinationNavBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationRegionsBlock".
+ */
+export interface DestinationRegionsBlock {
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  regions?:
+    | {
+        name: string;
+        tagline?: string | null;
+        places?: string | null;
+        description?: string | null;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationRegions';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1173,6 +1196,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationHero?: T | DestinationHeroBlockSelect<T>;
         destinationIntro?: T | DestinationIntroBlockSelect<T>;
         destinationNav?: T | DestinationNavBlockSelect<T>;
+        destinationRegions?: T | DestinationRegionsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1332,6 +1356,27 @@ export interface DestinationNavBlockSelect<T extends boolean = true> {
     | {
         label?: T;
         anchor?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationRegionsBlock_select".
+ */
+export interface DestinationRegionsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  regions?:
+    | T
+    | {
+        name?: T;
+        tagline?: T;
+        places?: T;
+        description?: T;
+        image?: T;
         id?: T;
       };
   id?: T;
