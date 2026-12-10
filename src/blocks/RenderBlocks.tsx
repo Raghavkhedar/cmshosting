@@ -1,7 +1,10 @@
 import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
+
 import {DestinationHeroBlock} from '@/blocks/DestinationHero/Component'
+import { DestinationIntroBlock } from '@/blocks/DestinationIntro/Component'
+import { DestinationNavBlock } from '@/blocks/DestinationNav/Component'
 
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
@@ -16,6 +19,8 @@ const blockComponents = {
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
   destinationHero: DestinationHeroBlock,
+  destinationIntro: DestinationIntroBlock,
+  destinationNav: DestinationNavBlock,
 }
 
 export const RenderBlocks: React.FC<{
@@ -27,7 +32,7 @@ export const RenderBlocks: React.FC<{
 
   if (hasBlocks) {
     return (
-      <Fragment>
+      <Fragment >
         {blocks.map((block, index) => {
           const { blockType } = block
 

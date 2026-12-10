@@ -201,7 +201,16 @@ export interface Page {
       | null;
     media?: (number | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock | DestinationHeroBlock)[];
+  layout: (
+    | CallToActionBlock
+    | ContentBlock
+    | MediaBlock
+    | ArchiveBlock
+    | FormBlock
+    | DestinationHeroBlock
+    | DestinationIntroBlock
+    | DestinationNavBlock
+  )[];
   meta?: {
     title?: string | null;
     /**
@@ -812,6 +821,49 @@ export interface DestinationHeroBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationIntroBlock".
+ */
+export interface DestinationIntroBlock {
+  eyebrow?: string | null;
+  heading: string;
+  /**
+   * Separate paragraphs with a blank line.
+   */
+  body?: string | null;
+  image: number | Media;
+  imageLabel?: string | null;
+  factsTitle?: string | null;
+  factsNote?: string | null;
+  facts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationIntro';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationNavBlock".
+ */
+export interface DestinationNavBlock {
+  label: string;
+  items?:
+    | {
+        label: string;
+        anchor: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationNav';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1119,6 +1171,8 @@ export interface PagesSelect<T extends boolean = true> {
         archive?: T | ArchiveBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
         destinationHero?: T | DestinationHeroBlockSelect<T>;
+        destinationIntro?: T | DestinationIntroBlockSelect<T>;
+        destinationNav?: T | DestinationNavBlockSelect<T>;
       };
   meta?:
     | T
@@ -1240,6 +1294,44 @@ export interface DestinationHeroBlockSelect<T extends boolean = true> {
               label?: T;
               appearance?: T;
             };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationIntroBlock_select".
+ */
+export interface DestinationIntroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  image?: T;
+  imageLabel?: T;
+  factsTitle?: T;
+  factsNote?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationNavBlock_select".
+ */
+export interface DestinationNavBlockSelect<T extends boolean = true> {
+  label?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        anchor?: T;
         id?: T;
       };
   id?: T;

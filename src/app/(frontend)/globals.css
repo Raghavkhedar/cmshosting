@@ -51,6 +51,7 @@
   --color-charcoal: #231f20;
   --color-paper: #f5f2ea;
   --color-terracotta: #b66d52;
+  --color-graphite: #5d5a52;
 }
 
 @layer utilities {
@@ -93,7 +94,7 @@
 }
 
 :root {
-  --background: oklch(100% 0 0deg);
+  --background: oklab(96.127% 0.00005 0.01098);
   --foreground: oklch(14.5% 0 0deg);
   --card: oklch(96.5% 0.005 265deg);
   --card-foreground: oklch(14.5% 0 0deg);
@@ -222,6 +223,8 @@
 
 html {
   opacity: 0;
+  scroll-behavior: smooth;
+  scroll-padding-top: 140px;
 }
 
 html[data-theme='dark'],
