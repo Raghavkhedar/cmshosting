@@ -21,10 +21,8 @@ const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' })
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
   return (
-    <html className={cn(dmSans.variable, GeistMono.variable)} lang="en" suppressHydrationWarning>
+    <html className={cn(dmSans.variable, GeistMono.variable)} data-theme="light" lang="en" suppressHydrationWarning>
       <head>
-        //removin this as in dark mode the site is unreadable with the dark theme applied to the favicon 
-        /*<InitTheme />*/
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>

@@ -211,6 +211,7 @@ export interface Page {
     | DestinationIntroBlock
     | DestinationNavBlock
     | DestinationRegionsBlock
+    | DestinationFaqsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -887,6 +888,23 @@ export interface DestinationRegionsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationFaqsBlock".
+ */
+export interface DestinationFaqsBlock {
+  heading: string;
+  items?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationFaqs';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1197,6 +1215,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationIntro?: T | DestinationIntroBlockSelect<T>;
         destinationNav?: T | DestinationNavBlockSelect<T>;
         destinationRegions?: T | DestinationRegionsBlockSelect<T>;
+        destinationFaqs?: T | DestinationFaqsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1377,6 +1396,22 @@ export interface DestinationRegionsBlockSelect<T extends boolean = true> {
         places?: T;
         description?: T;
         image?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationFaqsBlock_select".
+ */
+export interface DestinationFaqsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
         id?: T;
       };
   id?: T;
