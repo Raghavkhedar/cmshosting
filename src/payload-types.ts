@@ -212,6 +212,7 @@ export interface Page {
     | DestinationNavBlock
     | DestinationRegionsBlock
     | DestinationFaqsBlock
+    | DestinationTalkBlock
   )[];
   meta?: {
     title?: string | null;
@@ -905,6 +906,39 @@ export interface DestinationFaqsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationTalkBlock".
+ */
+export interface DestinationTalkBlock {
+  image: number | Media;
+  heading: string;
+  text?: string | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationTalk';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1216,6 +1250,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationNav?: T | DestinationNavBlockSelect<T>;
         destinationRegions?: T | DestinationRegionsBlockSelect<T>;
         destinationFaqs?: T | DestinationFaqsBlockSelect<T>;
+        destinationTalk?: T | DestinationTalkBlockSelect<T>;
       };
   meta?:
     | T
@@ -1414,6 +1449,32 @@ export interface DestinationFaqsBlockSelect<T extends boolean = true> {
         answer?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationTalkBlock_select".
+ */
+export interface DestinationTalkBlockSelect<T extends boolean = true> {
+  image?: T;
+  heading?: T;
+  text?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  note?: T;
   id?: T;
   blockName?: T;
 }

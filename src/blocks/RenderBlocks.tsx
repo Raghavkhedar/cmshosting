@@ -7,6 +7,7 @@ import { DestinationIntroBlock } from '@/blocks/DestinationIntro/Component'
 import { DestinationNavBlock } from '@/blocks/DestinationNav/Component'
 import { DestinationRegionsBlock } from '@/blocks/DestinationRegions/Component'
 import { DestinationFaqsBlock } from '@/blocks/DestinationFaqs/Component'
+import { DestinationTalkBlock } from '@/blocks/DestinationTalk/Component'
 
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
@@ -25,6 +26,7 @@ const blockComponents = {
   destinationNav: DestinationNavBlock,
   destinationRegions: DestinationRegionsBlock,
   destinationFaqs: DestinationFaqsBlock,
+  destinationTalk: DestinationTalkBlock,
 }
 
 export const RenderBlocks: React.FC<{
