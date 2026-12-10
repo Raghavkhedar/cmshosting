@@ -5,7 +5,7 @@ import { Media } from '@/components/Media'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 
 export const DestinationHeroBlock: React.FC<Props> = ({ image, eyebrow, heading, intro, links }) => (
-  <section className="relative flex min-h-[900px] flex-col justify-end overflow-hidden text-white">
+   <section data-hero className="relative flex min-h-[900px] flex-col justify-end overflow-hidden text-white">
   <Media fill priority resource={image} imgClassName="object-cover" />
   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,20,16,0.45)_0%,transparent_20%,rgba(14,20,16,0.1)_50%,rgba(14,20,16,0.78)_100%)]" />
   <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,20,16,0.42)_0%,transparent_55%)]" />

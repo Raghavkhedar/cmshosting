@@ -17,6 +17,7 @@ export const Header: GlobalConfig = {
           appearances: false,
         }),
       ],
+      // maxRows, admin : keep as they are
       maxRows: 6,
       admin: {
         initCollapsed: true,
@@ -25,6 +26,10 @@ export const Header: GlobalConfig = {
         },
       },
     },
+    link ({
+          appearances: false,
+          overrides: { name: 'cta'},
+        }),
   ],
   hooks: {
     afterChange: [revalidateHeader],
