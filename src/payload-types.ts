@@ -213,6 +213,7 @@ export interface Page {
     | DestinationRegionsBlock
     | DestinationFaqsBlock
     | DestinationTalkBlock
+    | DestinationPlanBlock
   )[];
   meta?: {
     title?: string | null;
@@ -939,6 +940,43 @@ export interface DestinationTalkBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationPlanBlock".
+ */
+export interface DestinationPlanBlock {
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  cards?:
+    | {
+        featured?: boolean | null;
+        label?: string | null;
+        title: string;
+        text?: string | null;
+        image: number | Media;
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationPlan';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1251,6 +1289,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationRegions?: T | DestinationRegionsBlockSelect<T>;
         destinationFaqs?: T | DestinationFaqsBlockSelect<T>;
         destinationTalk?: T | DestinationTalkBlockSelect<T>;
+        destinationPlan?: T | DestinationPlanBlockSelect<T>;
       };
   meta?:
     | T
@@ -1475,6 +1514,36 @@ export interface DestinationTalkBlockSelect<T extends boolean = true> {
         id?: T;
       };
   note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationPlanBlock_select".
+ */
+export interface DestinationPlanBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  cards?:
+    | T
+    | {
+        featured?: T;
+        label?: T;
+        title?: T;
+        text?: T;
+        image?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
