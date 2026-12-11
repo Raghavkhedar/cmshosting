@@ -214,6 +214,7 @@ export interface Page {
     | DestinationFaqsBlock
     | DestinationTalkBlock
     | DestinationPlanBlock
+    | DestinationJudeBlock
   )[];
   meta?: {
     title?: string | null;
@@ -977,6 +978,47 @@ export interface DestinationPlanBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationJudeBlock".
+ */
+export interface DestinationJudeBlock {
+  eyebrow?: string | null;
+  heading: string;
+  body?: string | null;
+  steps?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  image: number | Media;
+  caption?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationJude';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1290,6 +1332,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationFaqs?: T | DestinationFaqsBlockSelect<T>;
         destinationTalk?: T | DestinationTalkBlockSelect<T>;
         destinationPlan?: T | DestinationPlanBlockSelect<T>;
+        destinationJude?: T | DestinationJudeBlockSelect<T>;
       };
   meta?:
     | T
@@ -1544,6 +1587,40 @@ export interface DestinationPlanBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationJudeBlock_select".
+ */
+export interface DestinationJudeBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  image?: T;
+  caption?: T;
   id?: T;
   blockName?: T;
 }
