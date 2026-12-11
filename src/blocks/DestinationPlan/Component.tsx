@@ -34,7 +34,7 @@ export const DestinationPlanBlock: React.FC<Props> = ({ eyebrow, heading, intro,
               </div>
             </article>
           ) : (
-            <article key={card.id} className="flex min-h-[560px] flex-col overflow-hidden rounded-[22px] border border-charcoal/15 bg-white lg:flex-1">
+            <article key={card.id} className="flex min-h-[560px] flex-col overflow-hidden rounded-[22px] border border-charcoal/15 bg-white dark:bg-card lg:flex-1">
               <div className="relative h-[220px]">
                 <Media fill resource={card.image} pictureClassName="absolute inset-0" imgClassName="object-cover" />
               </div>

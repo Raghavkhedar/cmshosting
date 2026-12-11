@@ -53,6 +53,7 @@
   --color-terracotta: #b66d52;
   --color-graphite: #5d5a52;
   --color-sand: #ece6d9;
+  --color-volcanic: #2a2b26;
 }
 
 @layer utilities {
@@ -169,6 +170,10 @@
   --success: oklch(28% 0.1 200deg);
   --warning: oklch(35% 0.08 70deg);
   --error: oklch(45% 0.1 25deg);
+  --color-charcoal: #f5f2ea;  /* main text and lines */
+  --color-graphite: #bdb8ac;  /* secondary text */
+  --color-paper: #1b1b18;     /* header and nav background */
+  --color-sand: #2a2924;      /* section background */
 }
 
 @theme inline {
