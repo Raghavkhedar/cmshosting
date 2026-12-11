@@ -10,6 +10,7 @@ import { DestinationFaqsBlock } from '@/blocks/DestinationFaqs/Component'
 import { DestinationTalkBlock } from '@/blocks/DestinationTalk/Component'
 import { DestinationPlanBlock } from '@/blocks/DestinationPlan/Component'
 import { DestinationJudeBlock } from '@/blocks/DestinationJude/Component'
+import { DestinationRoutesBlock} from '@/blocks/DestinationRoutes/Component'
 
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
@@ -31,6 +32,7 @@ const blockComponents = {
   destinationTalk: DestinationTalkBlock,
   destinationPlan: DestinationPlanBlock,
   destinationJude: DestinationJudeBlock,
+  destinationRoutes: DestinationRoutesBlock,  
 }
 
 export const RenderBlocks: React.FC<{
@@ -51,7 +53,7 @@ export const RenderBlocks: React.FC<{
 
             if (Block) {
               return (
-                <div key={index}>
+                <div key={index} className="contents">
                   {/* @ts-expect-error there may be some mismatch between the expected types here */}
                   <Block {...block} disableInnerContainer />
                 </div>

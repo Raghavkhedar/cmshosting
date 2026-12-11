@@ -215,6 +215,7 @@ export interface Page {
     | DestinationTalkBlock
     | DestinationPlanBlock
     | DestinationJudeBlock
+    | DestinationRoutesBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1019,6 +1020,50 @@ export interface DestinationJudeBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationRoutesBlock".
+ */
+export interface DestinationRoutesBlock {
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  routes?:
+    | {
+        title: string;
+        stops?: string | null;
+        description?: string | null;
+        why?: string | null;
+        map: number | Media;
+        images?: (number | Media)[] | null;
+        links?:
+          | {
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: number | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'posts';
+                      value: number | Post;
+                    } | null);
+                url?: string | null;
+                label: string;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationRoutes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1333,6 +1378,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationTalk?: T | DestinationTalkBlockSelect<T>;
         destinationPlan?: T | DestinationPlanBlockSelect<T>;
         destinationJude?: T | DestinationJudeBlockSelect<T>;
+        destinationRoutes?: T | DestinationRoutesBlockSelect<T>;
       };
   meta?:
     | T
@@ -1621,6 +1667,43 @@ export interface DestinationJudeBlockSelect<T extends boolean = true> {
       };
   image?: T;
   caption?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationRoutesBlock_select".
+ */
+export interface DestinationRoutesBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  routes?:
+    | T
+    | {
+        title?: T;
+        stops?: T;
+        description?: T;
+        why?: T;
+        map?: T;
+        images?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  note?: T;
   id?: T;
   blockName?: T;
 }
