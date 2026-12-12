@@ -12,6 +12,7 @@ import { DestinationPlanBlock } from '@/blocks/DestinationPlan/Component'
 import { DestinationJudeBlock } from '@/blocks/DestinationJude/Component'
 import { DestinationRoutesBlock} from '@/blocks/DestinationRoutes/Component'
 import { DestinationGuideBlock } from '@/blocks/DestinationGuide/Component'
+import { DestinationWhyBlock } from '@/blocks/DestinationWhy//Component'
 
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
@@ -35,6 +36,7 @@ const blockComponents = {
   destinationJude: DestinationJudeBlock,
   destinationRoutes: DestinationRoutesBlock,  
   destinationGuide: DestinationGuideBlock,
+  destinatinoWhy: DestinationWhyBlock,
 }
 
 export const RenderBlocks: React.FC<{

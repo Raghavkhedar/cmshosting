@@ -217,6 +217,7 @@ export interface Page {
     | DestinationJudeBlock
     | DestinationRoutesBlock
     | DestinationGuideBlock
+    | DestinationWhyBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1108,6 +1109,30 @@ export interface DestinationGuideBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationWhyBlock".
+ */
+export interface DestinationWhyBlock {
+  eyebrow?: string | null;
+  heading: string;
+  body?: string | null;
+  points?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  image: number | Media;
+  /**
+   * Optional. Shown on the photo under "In practice", e.g. how a real route was planned.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationWhy';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1424,6 +1449,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationJude?: T | DestinationJudeBlockSelect<T>;
         destinationRoutes?: T | DestinationRoutesBlockSelect<T>;
         destinationGuide?: T | DestinationGuideBlockSelect<T>;
+        destinationWhy?: T | DestinationWhyBlockSelect<T>;
       };
   meta?:
     | T
@@ -1782,6 +1808,26 @@ export interface DestinationGuideBlockSelect<T extends boolean = true> {
         badge?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationWhyBlock_select".
+ */
+export interface DestinationWhyBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  points?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  image?: T;
+  note?: T;
   id?: T;
   blockName?: T;
 }
