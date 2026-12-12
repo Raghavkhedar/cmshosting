@@ -9,6 +9,7 @@ import { DestinationTalk } from '@/blocks/DestinationTalk/config';
 import { DestinationPlan } from '@/blocks/DestinationPlan/config';
 import { DestinationJude } from '@/blocks/DestinationJude/config';
 import { DestinationRoutes } from '@/blocks/DestinationRoutes/config';
+import { DestinationGuide } from '@/blocks/DestinationGuide/config';
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
@@ -82,7 +83,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero, DestinationIntro, DestinationNav, DestinationRegions, DestinationFaqs, DestinationTalk, DestinationPlan, DestinationJude, DestinationRoutes],
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero, DestinationIntro, DestinationNav, DestinationRegions, DestinationFaqs, DestinationTalk, DestinationPlan, DestinationJude, DestinationRoutes, DestinationGuide],
               required: true,
               admin: {
                 initCollapsed: true,
