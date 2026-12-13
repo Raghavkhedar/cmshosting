@@ -15,8 +15,21 @@ export const DestinationRegions: Block = {
         { name: 'tagline', type: 'text' },
         { name: 'places', type: 'text' },
         { name: 'description', type: 'textarea' },
+        {
+          name: 'category',
+          type: 'select',
+          options: [
+            { label: 'Coast', value: 'coast' },
+            { label: 'Heritage', value: 'heritage' },
+            { label: 'Highlands', value: 'highlands' },
+            { label: 'Tea country', value: 'tea' },
+            { label: 'Wild', value: 'wild' },
+          ],
+        },
+        { name: 'goodFor', label: 'A good fit for', type: 'textarea' },
         { name: 'image', type: 'upload', relationTo: 'media', required: true },
       ],
     },
+    { name: 'note', type: 'textarea' },
   ],
 }

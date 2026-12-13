@@ -891,10 +891,13 @@ export interface DestinationRegionsBlock {
         tagline?: string | null;
         places?: string | null;
         description?: string | null;
+        category?: ('coast' | 'heritage' | 'highlands' | 'tea' | 'wild') | null;
+        goodFor?: string | null;
         image: number | Media;
         id?: string | null;
       }[]
     | null;
+  note?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'destinationRegions';
@@ -1740,9 +1743,12 @@ export interface DestinationRegionsBlockSelect<T extends boolean = true> {
         tagline?: T;
         places?: T;
         description?: T;
+        category?: T;
+        goodFor?: T;
         image?: T;
         id?: T;
       };
+  note?: T;
   id?: T;
   blockName?: T;
 }
