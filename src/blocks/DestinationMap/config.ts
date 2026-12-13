@@ -1,3 +1,4 @@
+
 import type { Block } from 'payload'
 
 export const DestinationMap: Block = {
@@ -12,12 +13,15 @@ export const DestinationMap: Block = {
       type: 'select',
       required: true,
       defaultValue: 'bali',
-      options: [{ label: 'Bali', value: 'bali' }],
+      options: [
+        { label: 'Bali', value: 'bali' },
+        { label: 'Sri Lanka', value: 'sri-lanka' },
+      ],
     },
     {
       name: 'areas',
       type: 'array',
-      maxRows: 7,
+      maxRows: 8,
       admin: { description: 'Add them in the same order as the numbers on the map.' },
       fields: [
         { name: 'name', type: 'text', required: true },

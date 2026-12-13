@@ -1218,7 +1218,7 @@ export interface DestinationMapBlock {
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
-  map: 'bali';
+  map: 'bali' | 'sri-lanka';
   /**
    * Add them in the same order as the numbers on the map.
    */
