@@ -219,6 +219,7 @@ export interface Page {
     | DestinationGuideBlock
     | DestinationWhyBlock
     | DestinationSeasonsBlock
+    | DestinationStoriesBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1177,6 +1178,32 @@ export interface DestinationSeasonsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationStoriesBlock".
+ */
+export interface DestinationStoriesBlock {
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  /**
+   * Used in "The Two of Us in Bali."
+   */
+  place?: string | null;
+  planUrl?: string | null;
+  stories?:
+    | {
+        title: string;
+        tagline?: string | null;
+        description?: string | null;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationStories';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1495,6 +1522,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationGuide?: T | DestinationGuideBlockSelect<T>;
         destinationWhy?: T | DestinationWhyBlockSelect<T>;
         destinationSeasons?: T | DestinationSeasonsBlockSelect<T>;
+        destinationStories?: T | DestinationStoriesBlockSelect<T>;
       };
   meta?:
     | T
@@ -1902,6 +1930,28 @@ export interface DestinationSeasonsBlockSelect<T extends boolean = true> {
         id?: T;
       };
   note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationStoriesBlock_select".
+ */
+export interface DestinationStoriesBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  place?: T;
+  planUrl?: T;
+  stories?:
+    | T
+    | {
+        title?: T;
+        tagline?: T;
+        description?: T;
+        image?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
