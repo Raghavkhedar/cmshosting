@@ -39,7 +39,7 @@ export const DestinationMapBlock: React.FC<Props> = ({ eyebrow, heading, intro, 
         </div>
 
         <div className="relative flex flex-col gap-3 overflow-hidden rounded-3xl bg-[#CFDFE0] p-3 xl:block xl:h-[760px] xl:p-0">
-          <div className="relative aspect-[1000/696] w-full xl:absolute xl:top-[26px] xl:left-2 xl:w-[72%]">
+          <div className="relative aspect-[1000/696] w-full xl:absolute xl:top-[26px] xl:left-2 xl:w-[calc(100%-384px)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={base} alt="" className="absolute inset-0 size-full" />
             <svg viewBox="0 0 1000 696" aria-hidden="true" className="absolute inset-0 size-full">
@@ -60,7 +60,7 @@ export const DestinationMapBlock: React.FC<Props> = ({ eyebrow, heading, intro, 
             </svg>
 
             {zone.towns.map((town) => (
-              <span key={town.name} className="pointer-events-none absolute" style={{ left: `${town.x}%`, top: `${town.y}%` }}>
+              <span key={town.name} className="pointer-events-none absolute max-sm:hidden" style={{ left: `${town.x}%`, top: `${town.y}%` }}>
                 <span className="absolute -top-1 -left-1 size-2 rounded-full bg-[#231F20] ring-2 ring-white" />
                 <span className={`absolute -top-2.5 rounded bg-white/85 px-1.5 text-[10px] leading-[18px] font-semibold whitespace-nowrap sm:text-xs ${town.left ? 'right-2' : 'left-2'}`}>
                   {town.name}

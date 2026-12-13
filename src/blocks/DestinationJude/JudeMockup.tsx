@@ -45,7 +45,7 @@ export const JudeMockup: React.FC<{ image: DestinationJudeBlock['image'] }> = ({
 
         {/* Map */}
         <div className="relative min-h-[220px] bg-[#DCE7E7]">
-          <div className="absolute inset-x-1.5 top-1/2 aspect-[420/279] -translate-y-1/2">
+          <div className="absolute inset-x-1.5 top-1/2 aspect-[420/279] ">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/jude-map.svg" alt="" className="absolute inset-0 size-full" />
             <span className={`${pin} top-[54.4%] left-[calc(62.8%+9px)]`}>Ubud</span>
