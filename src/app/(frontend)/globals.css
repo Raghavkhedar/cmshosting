@@ -237,3 +237,7 @@ html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;
 }
+
+[data-destination='sri-lanka'] {
+  --color-volcanic: #1d3a2f; /* Jude section: deep green */
+}

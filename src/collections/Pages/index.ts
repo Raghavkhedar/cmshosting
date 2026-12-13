@@ -126,6 +126,16 @@ export const Pages: CollectionConfig<'pages'> = {
       ],
     },
     {
+      name: 'destination',
+      type: 'select',
+      defaultValue: 'bali',
+      options: [
+        { label: 'Bali', value: 'bali' },
+        { label: 'Sri Lanka', value: 'sri-lanka' },
+      ],
+      admin: { position: 'sidebar', description: 'Sets the accent colours of the page.' },
+    },
+    {
       name: 'publishedAt',
       type: 'date',
       admin: {
