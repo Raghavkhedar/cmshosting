@@ -31,7 +31,7 @@ export const DestinationRegionsBlock: React.FC<Props> = ({ eyebrow, heading, int
               if (!region) return null
               return (
                 // order keeps 01, 02, 03… on mobile
-                <a key={region.id} href="#map" style={{ order: i }} className="flex flex-col gap-3.5">
+                <a key={region.id} href="#map" data-region={i} style={{ order: i }} className="flex flex-col gap-3.5">
                   <div className={`relative h-80 overflow-hidden rounded-md ${heights[i]}`}>
                     <Media fill resource={region.image} imgClassName="object-cover" />
                     {region.tagline && (
@@ -59,7 +59,7 @@ export const DestinationRegionsBlock: React.FC<Props> = ({ eyebrow, heading, int
       </div>
 
       {regions?.slice(6).map((region, i) => (
-        <a key={region.id} href="#map" className="relative mt-16 flex min-h-[420px] items-end overflow-hidden rounded-md text-white">
+        <a key={region.id} href="#map" data-region={i + 6} className="relative mt-16 flex min-h-[420px] items-end overflow-hidden rounded-md text-white">
           <Media fill resource={region.image} imgClassName="object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,30,36,0.78)_0%,rgba(10,30,36,0.35)_46%,transparent_70%)]" />
           <div className="relative flex max-w-[600px] flex-col gap-2.5 p-6 lg:p-12">

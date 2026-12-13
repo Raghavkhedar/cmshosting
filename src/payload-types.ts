@@ -220,6 +220,7 @@ export interface Page {
     | DestinationWhyBlock
     | DestinationSeasonsBlock
     | DestinationStoriesBlock
+    | DestinationMapBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1204,6 +1205,37 @@ export interface DestinationStoriesBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationMapBlock".
+ */
+export interface DestinationMapBlock {
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  map: 'bali';
+  /**
+   * Add them in the same order as the numbers on the map.
+   */
+  areas?:
+    | {
+        name: string;
+        /**
+         * Used in the list on the map.
+         */
+        shortName?: string | null;
+        tagline?: string | null;
+        description?: string | null;
+        places?: string | null;
+        tip?: string | null;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationMap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1523,6 +1555,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationWhy?: T | DestinationWhyBlockSelect<T>;
         destinationSeasons?: T | DestinationSeasonsBlockSelect<T>;
         destinationStories?: T | DestinationStoriesBlockSelect<T>;
+        destinationMap?: T | DestinationMapBlockSelect<T>;
       };
   meta?:
     | T
@@ -1949,6 +1982,30 @@ export interface DestinationStoriesBlockSelect<T extends boolean = true> {
         title?: T;
         tagline?: T;
         description?: T;
+        image?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationMapBlock_select".
+ */
+export interface DestinationMapBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  map?: T;
+  areas?:
+    | T
+    | {
+        name?: T;
+        shortName?: T;
+        tagline?: T;
+        description?: T;
+        places?: T;
+        tip?: T;
         image?: T;
         id?: T;
       };
