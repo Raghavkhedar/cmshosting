@@ -16,6 +16,11 @@ export const Header: GlobalConfig = {
         link({
           appearances: false,
         }),
+        {name: 'dropdown',
+          type: 'array',
+          admin: { description: 'Optional. These links appear in a menu under this item.' },
+          fields: [link({ appearances: false })],
+        },
       ],
       // maxRows, admin : keep as they are
       maxRows: 6,

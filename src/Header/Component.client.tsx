@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 
 import type { Header } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
@@ -33,9 +33,24 @@ export const HeaderClient: React.FC<{ data: Header }> = ({ data }) => {
         </Link>
 
         <nav aria-label="Primary" className="hidden gap-[clamp(18px,2.6vw,40px)] text-[15px] font-medium min-[1060px]:flex">
-          {navItems.map(({ link }, i) => (
-            <CMSLink key={i} {...link} appearance="inline" />
-          ))}
+          {navItems.map(({ link, dropdown }, i) =>
+            dropdown?.length ? (
+              <div key={i} className="group relative flex items-center gap-1">
+                <CMSLink {...link} appearance="inline" />
+                <ChevronDown aria-hidden="true" className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+                {/* the padding keeps the menu open while the mouse moves down to it */}
+                <div className="invisible absolute top-full left-0 pt-4 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div className="flex min-w-52 flex-col rounded-2xl bg-paper p-2 text-charcoal shadow-xl">
+                    {dropdown.map((item) => (
+                      <CMSLink key={item.id} {...item.link} appearance="inline" className="rounded-[10px] px-3.5 py-2.5 whitespace-nowrap hover:bg-brand/10" />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <CMSLink key={i} {...link} appearance="inline" />
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -66,8 +81,13 @@ export const HeaderClient: React.FC<{ data: Header }> = ({ data }) => {
           onClick={() => setOpen(false)}
           className="mx-3 flex flex-col rounded-2xl bg-paper px-5 py-2 text-lg font-medium text-charcoal shadow-xl min-[1060px]:hidden"
         >
-          {navItems.map(({ link }, i) => (
-            <CMSLink key={i} {...link} appearance="inline" className="flex min-h-13 items-center" />
+          {navItems.map(({ link, dropdown }, i) => (
+            <React.Fragment key={i}>
+              <CMSLink {...link} appearance="inline" className="flex min-h-13 items-center" />
+              {dropdown?.map((item) => (
+                <CMSLink key={item.id} {...item.link} appearance="inline" className="flex min-h-11 items-center pl-5 text-base text-graphite" />
+              ))}
+            </React.Fragment>
           ))}
         </nav>
       )}
