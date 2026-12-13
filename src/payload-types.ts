@@ -218,6 +218,7 @@ export interface Page {
     | DestinationRoutesBlock
     | DestinationGuideBlock
     | DestinationWhyBlock
+    | DestinationSeasonsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1133,6 +1134,49 @@ export interface DestinationWhyBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationSeasonsBlock".
+ */
+export interface DestinationSeasonsBlock {
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  /**
+   * One row of twelve months per zone. Bali has just one.
+   */
+  zones?:
+    | {
+        /**
+         * Optional. Shown above the months when there is more than one zone.
+         */
+        name?: string | null;
+        /**
+         * Every month not picked here counts as drier.
+         */
+        wetMonths?:
+          ('Jan' | 'Feb' | 'Mar' | 'Apr' | 'May' | 'Jun' | 'Jul' | 'Aug' | 'Sep' | 'Oct' | 'Nov' | 'Dec')[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  seasons?:
+    | {
+        state: 'drier' | 'wetter';
+        /**
+         * e.g. April to October
+         */
+        dates?: string | null;
+        title: string;
+        text?: string | null;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationSeasons';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1450,6 +1494,7 @@ export interface PagesSelect<T extends boolean = true> {
         destinationRoutes?: T | DestinationRoutesBlockSelect<T>;
         destinationGuide?: T | DestinationGuideBlockSelect<T>;
         destinationWhy?: T | DestinationWhyBlockSelect<T>;
+        destinationSeasons?: T | DestinationSeasonsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1827,6 +1872,35 @@ export interface DestinationWhyBlockSelect<T extends boolean = true> {
         id?: T;
       };
   image?: T;
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationSeasonsBlock_select".
+ */
+export interface DestinationSeasonsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  zones?:
+    | T
+    | {
+        name?: T;
+        wetMonths?: T;
+        id?: T;
+      };
+  seasons?:
+    | T
+    | {
+        state?: T;
+        dates?: T;
+        title?: T;
+        text?: T;
+        image?: T;
+        id?: T;
+      };
   note?: T;
   id?: T;
   blockName?: T;

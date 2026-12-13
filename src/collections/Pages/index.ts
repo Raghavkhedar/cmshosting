@@ -11,6 +11,7 @@ import { DestinationJude } from '@/blocks/DestinationJude/config';
 import { DestinationRoutes } from '@/blocks/DestinationRoutes/config';
 import { DestinationGuide } from '@/blocks/DestinationGuide/config';
 import { DestinationWhy } from '@/blocks/DestinationWhy/config';
+import { DestinationSeasons } from '@/blocks/DestinationSeasons/config'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
@@ -84,7 +85,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero, DestinationIntro, DestinationNav, DestinationRegions, DestinationFaqs, DestinationTalk, DestinationPlan, DestinationJude, DestinationRoutes, DestinationGuide, DestinationWhy],
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero, DestinationIntro, DestinationNav, DestinationRegions, DestinationFaqs, DestinationTalk, DestinationPlan, DestinationJude, DestinationRoutes, DestinationGuide, DestinationWhy, DestinationSeasons],
               required: true,
               admin: {
                 initCollapsed: true,
