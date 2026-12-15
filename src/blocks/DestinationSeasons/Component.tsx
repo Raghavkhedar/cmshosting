@@ -3,6 +3,7 @@ import type { DestinationSeasonsBlock as Props } from '@/payload-types'
 import { Media } from '@/components/Media'
 import { months } from './config'
 import { SeasonsPicker } from './SeasonsPicker'
+import { SeasonsCalendar } from './SeasonsCalendar'
 
 const look = {
   drier: { tile: 'bg-[#F3E3D3]', bar: 'h-[5px] bg-[#B66D52]', word: 'text-[#7A4632]', label: 'Drier' },
@@ -10,7 +11,7 @@ const look = {
 }
 
 export const DestinationSeasonsBlock: React.FC<Props> = (props) =>
-  props.mode === 'picker' ? <SeasonsPicker {...props} /> : <SeasonsBars {...props} />
+  props.mode === 'picker' ? <SeasonsPicker {...props} /> : props.mode === 'calendar' ? <SeasonsCalendar {...props} /> : <SeasonsBars {...props} />
 
 const SeasonsBars: React.FC<Props> = ({ eyebrow, heading, intro, zones, seasons, note }) => (
   <section id="seasons" className="bg-sand py-[104px]">

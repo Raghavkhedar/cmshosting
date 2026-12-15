@@ -13,6 +13,14 @@ export const statuses = [
   { label: 'Varies by altitude', value: 'varies' },
 ]
 
+// Look of a month in the calendar layout
+export const tones = [
+  { label: 'Planning window or drier (warm sand)', value: 'window' },
+  { label: 'Cooler (grey)', value: 'cooler' },
+  { label: 'Wetter (teal)', value: 'wet' },
+  { label: 'Between seasons (pale)', value: 'between' },
+]
+
 export const DestinationSeasons: Block = {
   slug: 'destinationSeasons',
   interfaceName: 'DestinationSeasonsBlock',
@@ -24,9 +32,12 @@ export const DestinationSeasons: Block = {
       options: [
         { label: 'Rainfall bars (Bali)', value: 'bars' },
         { label: 'Month picker (Sri Lanka)', value: 'picker' },
+        { label: 'Month calendar (Vietnam)', value: 'calendar' },
       ],
     },
     { name: 'eyebrow', type: 'text' },
+    { name: 'place', type: 'text', admin: { description: 'Calendar only. Shown above the heading with the coordinates.' } },
+    { name: 'coordinates', type: 'text', admin: { description: 'Calendar only, e.g. 16.5°N · 107.6°E.' } },
     { name: 'heading', type: 'text', required: true },
     { name: 'intro', type: 'textarea' },
     {
@@ -51,7 +62,9 @@ export const DestinationSeasons: Block = {
           maxRows: 12,
           admin: { description: 'Month picker only. Twelve rows, January first.' },
           fields: [
-            { name: 'status', type: 'select', required: true, options: statuses },
+            { name: 'status', type: 'select', options: statuses, admin: { description: 'Month picker only.' } },
+            { name: 'tone', type: 'select', options: tones, admin: { description: 'Calendar only. The colour of the month.' } },
+            { name: 'label', type: 'text', admin: { description: 'Calendar only, e.g. Planning window.' } },
             { name: 'note', type: 'text' },
           ],
         },
@@ -60,6 +73,8 @@ export const DestinationSeasons: Block = {
           type: 'textarea',
           admin: { description: 'Month picker only. The card under the calendar.' },
         },
+        { name: 'cardLabel', type: 'text', admin: { description: 'Calendar only. Small heading on this zone\'s card, e.g. NORTHERN VIETNAM.' } },
+        { name: 'cardTitle', type: 'text', admin: { description: 'Calendar only. Bold line on this zone\'s card. The summary goes under it.' } },
         {
           name: 'highlightCaption',
           type: 'text',
@@ -92,6 +107,15 @@ export const DestinationSeasons: Block = {
         { name: 'title', type: 'text', required: true },
         { name: 'text', type: 'textarea' },
         { name: 'image', type: 'upload', relationTo: 'media', required: true },
+      ],
+    },
+    {
+      name: 'legend',
+      type: 'array',
+      admin: { description: 'Calendar only. The key under the calendar.' },
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'tone', type: 'select', required: true, options: tones },
       ],
     },
     { name: 'note', type: 'text' },

@@ -1247,8 +1247,16 @@ export interface DestinationWhyBlock {
  * via the `definition` "DestinationSeasonsBlock".
  */
 export interface DestinationSeasonsBlock {
-  mode?: ('bars' | 'picker') | null;
+  mode?: ('bars' | 'picker' | 'calendar') | null;
   eyebrow?: string | null;
+  /**
+   * Calendar only. Shown above the heading with the coordinates.
+   */
+  place?: string | null;
+  /**
+   * Calendar only, e.g. 16.5°N · 107.6°E.
+   */
+  coordinates?: string | null;
   heading: string;
   intro?: string | null;
   /**
@@ -1270,7 +1278,18 @@ export interface DestinationSeasonsBlock {
          */
         monthly?:
           | {
-              status: 'favourable' | 'monsoon' | 'transition' | 'outside' | 'varies';
+              /**
+               * Month picker only.
+               */
+              status?: ('favourable' | 'monsoon' | 'transition' | 'outside' | 'varies') | null;
+              /**
+               * Calendar only. The colour of the month.
+               */
+              tone?: ('window' | 'cooler' | 'wet' | 'between') | null;
+              /**
+               * Calendar only, e.g. Planning window.
+               */
+              label?: string | null;
               note?: string | null;
               id?: string | null;
             }[]
@@ -1279,6 +1298,14 @@ export interface DestinationSeasonsBlock {
          * Month picker only. The card under the calendar.
          */
         summary?: string | null;
+        /**
+         * Calendar only. Small heading on this zone's card, e.g. NORTHERN VIETNAM.
+         */
+        cardLabel?: string | null;
+        /**
+         * Calendar only. Bold line on this zone's card. The summary goes under it.
+         */
+        cardTitle?: string | null;
         /**
          * Month picker only. Optional, e.g. "the east coast". Shown on the photo as "Worth considering: ...".
          */
@@ -1303,6 +1330,16 @@ export interface DestinationSeasonsBlock {
         title: string;
         text?: string | null;
         image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Calendar only. The key under the calendar.
+   */
+  legend?:
+    | {
+        label: string;
+        tone: 'window' | 'cooler' | 'wet' | 'between';
         id?: string | null;
       }[]
     | null;
@@ -2133,6 +2170,8 @@ export interface DestinationWhyBlockSelect<T extends boolean = true> {
 export interface DestinationSeasonsBlockSelect<T extends boolean = true> {
   mode?: T;
   eyebrow?: T;
+  place?: T;
+  coordinates?: T;
   heading?: T;
   intro?: T;
   zones?:
@@ -2144,10 +2183,14 @@ export interface DestinationSeasonsBlockSelect<T extends boolean = true> {
           | T
           | {
               status?: T;
+              tone?: T;
+              label?: T;
               note?: T;
               id?: T;
             };
         summary?: T;
+        cardLabel?: T;
+        cardTitle?: T;
         highlightCaption?: T;
         highlightImage?: T;
         id?: T;
@@ -2160,6 +2203,13 @@ export interface DestinationSeasonsBlockSelect<T extends boolean = true> {
         title?: T;
         text?: T;
         image?: T;
+        id?: T;
+      };
+  legend?:
+    | T
+    | {
+        label?: T;
+        tone?: T;
         id?: T;
       };
   note?: T;
