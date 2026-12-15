@@ -132,6 +132,7 @@ export const Pages: CollectionConfig<'pages'> = {
       options: [
         { label: 'Bali', value: 'bali' },
         { label: 'Sri Lanka', value: 'sri-lanka' },
+        { label: 'Vietnam', value: 'vietnam' },
       ],
       admin: { position: 'sidebar', description: 'Sets the accent colours of the page.' },
     },

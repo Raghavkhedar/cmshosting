@@ -241,3 +241,11 @@ html[data-theme='light'] {
 [data-destination='sri-lanka'] {
   --color-volcanic: #1d3a2f; /* Jude section: deep green */
 }
+
+[data-destination='vietnam'] {
+  --color-volcanic: #173a42; /* Jude section: deep teal */
+}
+
+html[data-theme='light'] [data-destination='vietnam'] {
+  --color-sand: #dfe5e3; /* cool grey-green section background */
+}
