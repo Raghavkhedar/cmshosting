@@ -5,18 +5,22 @@ import type { DestinationRoutesBlock as Props } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
+import { RoutesSriLanka } from './RoutesSriLanka'
 
-export const DestinationRoutesBlock: React.FC<Props> = ({ eyebrow, heading, intro, routes, note }) => (
+export const DestinationRoutesBlock: React.FC<Props> = ({ eyebrow, heading, intro, routes, note, variant }) => (
   <section id="routes" className="pt-28 pb-[104px]">
     <div className="mx-auto max-w-[1440px] px-[clamp(20px,5vw,72px)]">
       <div className="mb-12 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-x-6">
         <div className="flex flex-col gap-5 lg:col-span-6">
           <p className="text-xs font-semibold tracking-[0.16em] text-graphite uppercase">{eyebrow}</p>
-          <h2 className="text-[clamp(36px,3.6vw,52px)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">{heading}</h2>
+          <h2 className="text-[clamp(36px,3.6vw,52px)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance whitespace-pre-line">{heading}</h2>
         </div>
         <p className="text-[17px] leading-relaxed whitespace-pre-line text-graphite lg:col-span-5 lg:col-start-8">{intro}</p>
       </div>
 
+      {variant === 'sri-lanka' ? (
+        <RoutesSriLanka routes={routes} note={note} />
+      ) : (
       <div className="grid gap-6 lg:grid-cols-2">
         {routes?.map((route, i) => {
           const featured = i === 0
@@ -75,8 +79,9 @@ export const DestinationRoutesBlock: React.FC<Props> = ({ eyebrow, heading, intr
           )
         })}
       </div>
+      )}
 
-      <p className="mt-4 text-xs text-graphite">{note}</p>
+      {variant !== 'sri-lanka' && <p className="mt-4 text-xs text-graphite">{note}</p>}
     </div>
   </section>
 )

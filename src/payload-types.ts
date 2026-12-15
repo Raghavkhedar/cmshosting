@@ -1039,6 +1039,10 @@ export interface DestinationJudeBlock {
  * via the `definition` "DestinationRoutesBlock".
  */
 export interface DestinationRoutesBlock {
+  /**
+   * Which card layout to use.
+   */
+  variant?: ('bali' | 'sri-lanka') | null;
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
@@ -1048,6 +1052,15 @@ export interface DestinationRoutesBlock {
         stops?: string | null;
         description?: string | null;
         why?: string | null;
+        /**
+         * Optional. Small labels under the description, e.g. Heritage.
+         */
+        tags?:
+          | {
+              tag: string;
+              id?: string | null;
+            }[]
+          | null;
         map: number | Media;
         images?: (number | Media)[] | null;
         links?:
@@ -1150,6 +1163,7 @@ export interface DestinationWhyBlock {
  * via the `definition` "DestinationSeasonsBlock".
  */
 export interface DestinationSeasonsBlock {
+  mode?: ('bars' | 'picker') | null;
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
@@ -1163,13 +1177,38 @@ export interface DestinationSeasonsBlock {
          */
         name?: string | null;
         /**
-         * Every month not picked here counts as drier.
+         * Rainfall bars only. Every month not picked here counts as drier.
          */
         wetMonths?:
           ('Jan' | 'Feb' | 'Mar' | 'Apr' | 'May' | 'Jun' | 'Jul' | 'Aug' | 'Sep' | 'Oct' | 'Nov' | 'Dec')[] | null;
+        /**
+         * Month picker only. Twelve rows, January first.
+         */
+        monthly?:
+          | {
+              status: 'favourable' | 'monsoon' | 'transition' | 'outside' | 'varies';
+              note?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Month picker only. The card under the calendar.
+         */
+        summary?: string | null;
+        /**
+         * Month picker only. Optional, e.g. "the east coast". Shown on the photo as "Worth considering: ...".
+         */
+        highlightCaption?: string | null;
+        /**
+         * Month picker only. Optional. Shown in the month panel when this zone is the best choice.
+         */
+        highlightImage?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Rainfall bars only.
+   */
   seasons?:
     | {
         state: 'drier' | 'wetter';
@@ -1868,6 +1907,7 @@ export interface DestinationJudeBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationRoutesBlock_select".
  */
 export interface DestinationRoutesBlockSelect<T extends boolean = true> {
+  variant?: T;
   eyebrow?: T;
   heading?: T;
   intro?: T;
@@ -1878,6 +1918,12 @@ export interface DestinationRoutesBlockSelect<T extends boolean = true> {
         stops?: T;
         description?: T;
         why?: T;
+        tags?:
+          | T
+          | {
+              tag?: T;
+              id?: T;
+            };
         map?: T;
         images?: T;
         links?:
@@ -1958,6 +2004,7 @@ export interface DestinationWhyBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationSeasonsBlock_select".
  */
 export interface DestinationSeasonsBlockSelect<T extends boolean = true> {
+  mode?: T;
   eyebrow?: T;
   heading?: T;
   intro?: T;
@@ -1966,6 +2013,16 @@ export interface DestinationSeasonsBlockSelect<T extends boolean = true> {
     | {
         name?: T;
         wetMonths?: T;
+        monthly?:
+          | T
+          | {
+              status?: T;
+              note?: T;
+              id?: T;
+            };
+        summary?: T;
+        highlightCaption?: T;
+        highlightImage?: T;
         id?: T;
       };
   seasons?:

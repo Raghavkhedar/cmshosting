@@ -2,13 +2,17 @@ import React from 'react'
 import type { DestinationSeasonsBlock as Props } from '@/payload-types'
 import { Media } from '@/components/Media'
 import { months } from './config'
+import { SeasonsPicker } from './SeasonsPicker'
 
 const look = {
   drier: { tile: 'bg-[#F3E3D3]', bar: 'h-[5px] bg-[#B66D52]', word: 'text-[#7A4632]', label: 'Drier' },
   wetter: { tile: 'bg-[#D5E4E6]', bar: 'h-[9px] bg-[#356A78]', word: 'text-[#24505C]', label: 'Wetter' },
 }
 
-export const DestinationSeasonsBlock: React.FC<Props> = ({ eyebrow, heading, intro, zones, seasons, note }) => (
+export const DestinationSeasonsBlock: React.FC<Props> = (props) =>
+  props.mode === 'picker' ? <SeasonsPicker {...props} /> : <SeasonsBars {...props} />
+
+const SeasonsBars: React.FC<Props> = ({ eyebrow, heading, intro, zones, seasons, note }) => (
   <section id="seasons" className="bg-sand py-[104px]">
     <div className="mx-auto max-w-[1440px] px-[clamp(20px,5vw,72px)]">
       <div className="mb-11 grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-x-6">
