@@ -3,8 +3,9 @@ import { ArrowRight } from 'lucide-react'
 import type { DestinationJudeBlock as Props } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import { JudeMockup } from './JudeMockup'
+import { JudeMockupSriLanka } from './JudeMockupSriLanka'
 
-export const DestinationJudeBlock: React.FC<Props> = ({ eyebrow, heading, body, steps, links, image, caption }) => (
+export const DestinationJudeBlock: React.FC<Props> = ({ eyebrow, heading, body, steps, links, image, caption, mockup }) => (
   <section id="jude" className="bg-volcanic py-28 text-white">
     <div className="mx-auto grid max-w-[1440px] gap-12 px-[clamp(20px,5vw,72px)] lg:grid-cols-12 lg:items-start lg:gap-x-6">
       <div className="flex flex-col gap-[22px] lg:col-span-5">
@@ -36,7 +37,7 @@ export const DestinationJudeBlock: React.FC<Props> = ({ eyebrow, heading, body, 
       </div>
 
       <figure className="flex flex-col gap-3 lg:sticky lg:top-[180px] lg:col-span-6 lg:col-start-7">
-        <JudeMockup image={image} />
+        {mockup === 'sri-lanka' ? <JudeMockupSriLanka image={image} /> : <JudeMockup image={image} />}
         <figcaption className="text-[13px] text-[#C9C4B8]">{caption}</figcaption>
       </figure>
     </div>

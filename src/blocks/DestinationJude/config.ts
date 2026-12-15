@@ -5,6 +5,16 @@ export const DestinationJude: Block = {
   slug: 'destinationJude',
   interfaceName: 'DestinationJudeBlock',
   fields: [
+    {
+      name: 'mockup',
+      type: 'select',
+      defaultValue: 'bali',
+      options: [
+        { label: 'Bali', value: 'bali' },
+        { label: 'Sri Lanka', value: 'sri-lanka' },
+      ],
+      admin: { description: 'Which sample itinerary the picture shows.' },
+    },
     { name: 'eyebrow', type: 'text' },
     { name: 'heading', type: 'text', required: true },
     { name: 'body', type: 'textarea' },

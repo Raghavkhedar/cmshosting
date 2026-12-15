@@ -994,6 +994,10 @@ export interface DestinationPlanBlock {
  * via the `definition` "DestinationJudeBlock".
  */
 export interface DestinationJudeBlock {
+  /**
+   * Which sample itinerary the picture shows.
+   */
+  mockup?: ('bali' | 'sri-lanka') | null;
   eyebrow?: string | null;
   heading: string;
   body?: string | null;
@@ -1829,6 +1833,7 @@ export interface DestinationPlanBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationJudeBlock_select".
  */
 export interface DestinationJudeBlockSelect<T extends boolean = true> {
+  mockup?: T;
   eyebrow?: T;
   heading?: T;
   body?: T;
