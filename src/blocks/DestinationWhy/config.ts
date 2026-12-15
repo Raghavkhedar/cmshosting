@@ -5,6 +5,15 @@ export const DestinationWhy: Block = {
   slug: 'destinationWhy',
   interfaceName: 'DestinationWhyBlock',
   fields: [
+    {
+      name: 'variant',
+      type: 'select',
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard', value: 'standard' },
+        { label: 'Vietnam', value: 'vietnam' },
+      ],
+    },
     { name: 'eyebrow', type: 'text' },
     { name: 'heading', type: 'text', required: true },
     { name: 'body', type: 'textarea' },

@@ -2,8 +2,12 @@ import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import type { DestinationGuideBlock as Props } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
+import { GuideVietnam } from './GuideVietnam'
 
-export const DestinationGuideBlock: React.FC<Props> = ({ eyebrow, heading, intro, links, topics }) => (
+export const DestinationGuideBlock: React.FC<Props> = (props) =>
+  props.variant === 'vietnam' ? <GuideVietnam {...props} /> : <GuideStandard {...props} />
+
+const GuideStandard: React.FC<Props> = ({ eyebrow, heading, intro, links, topics }) => (
   <section id="guide" className="pt-28 pb-[104px]">
     <div className="mx-auto max-w-[1440px] px-[clamp(20px,5vw,72px)]">
       <div className="mb-11 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-x-6">

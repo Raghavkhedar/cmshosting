@@ -961,6 +961,7 @@ export interface DestinationRegionsBlock {
  * via the `definition` "DestinationFaqsBlock".
  */
 export interface DestinationFaqsBlock {
+  variant?: ('standard' | 'vietnam') | null;
   heading: string;
   items?:
     | {
@@ -978,6 +979,15 @@ export interface DestinationFaqsBlock {
  * via the `definition` "DestinationTalkBlock".
  */
 export interface DestinationTalkBlock {
+  variant?: ('standard' | 'vietnam') | null;
+  /**
+   * Vietnam only. Shown above the heading with the coordinates.
+   */
+  place?: string | null;
+  /**
+   * Vietnam only, e.g. 10.8°N · 106.7°E.
+   */
+  coordinates?: string | null;
   image: number | Media;
   heading: string;
   text?: string | null;
@@ -1180,6 +1190,15 @@ export interface DestinationRoutesBlock {
  * via the `definition` "DestinationGuideBlock".
  */
 export interface DestinationGuideBlock {
+  variant?: ('standard' | 'vietnam') | null;
+  /**
+   * Vietnam only. Shown above the heading with the coordinates.
+   */
+  place?: string | null;
+  /**
+   * Vietnam only, e.g. 10.8°N · 106.7°E.
+   */
+  coordinates?: string | null;
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
@@ -1223,6 +1242,7 @@ export interface DestinationGuideBlock {
  * via the `definition` "DestinationWhyBlock".
  */
 export interface DestinationWhyBlock {
+  variant?: ('standard' | 'vietnam') | null;
   eyebrow?: string | null;
   heading: string;
   body?: string | null;
@@ -1952,6 +1972,7 @@ export interface DestinationRegionsBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationFaqsBlock_select".
  */
 export interface DestinationFaqsBlockSelect<T extends boolean = true> {
+  variant?: T;
   heading?: T;
   items?:
     | T
@@ -1968,6 +1989,9 @@ export interface DestinationFaqsBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationTalkBlock_select".
  */
 export interface DestinationTalkBlockSelect<T extends boolean = true> {
+  variant?: T;
+  place?: T;
+  coordinates?: T;
   image?: T;
   heading?: T;
   text?: T;
@@ -2115,6 +2139,9 @@ export interface DestinationRoutesBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationGuideBlock_select".
  */
 export interface DestinationGuideBlockSelect<T extends boolean = true> {
+  variant?: T;
+  place?: T;
+  coordinates?: T;
   eyebrow?: T;
   heading?: T;
   intro?: T;
@@ -2148,6 +2175,7 @@ export interface DestinationGuideBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationWhyBlock_select".
  */
 export interface DestinationWhyBlockSelect<T extends boolean = true> {
+  variant?: T;
   eyebrow?: T;
   heading?: T;
   body?: T;

@@ -1,8 +1,12 @@
 import React from 'react'
 import { Plus } from 'lucide-react'
 import type { DestinationFaqsBlock as Props } from '@/payload-types'
+import { FaqsVietnam } from './FaqsVietnam'
 
-export const DestinationFaqsBlock: React.FC<Props> = ({ heading, items }) => (
+export const DestinationFaqsBlock: React.FC<Props> = (props) =>
+  props.variant === 'vietnam' ? <FaqsVietnam {...props} /> : <FaqsStandard {...props} />
+
+const FaqsStandard: React.FC<Props> = ({ heading, items }) => (
   <section id="faqs" className="py-28">
     <div className="mx-auto grid max-w-[1440px] gap-8 px-[clamp(20px,5vw,72px)] lg:grid-cols-12 lg:items-start lg:gap-x-6">
       <div className="flex flex-col gap-5 lg:sticky lg:top-[180px] lg:col-span-4">

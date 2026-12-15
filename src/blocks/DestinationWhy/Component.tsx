@@ -2,8 +2,12 @@
 import React from 'react'
 import type { DestinationWhyBlock as Props } from '@/payload-types'
 import { Media } from '@/components/Media'
+import { WhyVietnam } from './WhyVietnam'
 
-export const DestinationWhyBlock: React.FC<Props> = ({ eyebrow, heading, body, points, image, note }) => (
+export const DestinationWhyBlock: React.FC<Props> = (props) =>
+  props.variant === 'vietnam' ? <WhyVietnam {...props} /> : <WhyStandard {...props} />
+
+const WhyStandard: React.FC<Props> = ({ eyebrow, heading, body, points, image, note }) => (
   <section id="why" className="bg-sand py-28">
     <div className="mx-auto grid max-w-[1440px] gap-x-6 gap-y-10 px-[clamp(20px,5vw,72px)] lg:grid-cols-12 lg:items-start">
       <div className="lg:sticky lg:top-[180px] lg:col-span-5">

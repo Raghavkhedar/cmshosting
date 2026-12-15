@@ -4,6 +4,15 @@ export const DestinationFaqs: Block = {
   slug: 'destinationFaqs',
   interfaceName: 'DestinationFaqsBlock',
   fields: [
+    {
+      name: 'variant',
+      type: 'select',
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard', value: 'standard' },
+        { label: 'Vietnam', value: 'vietnam' },
+      ],
+    },
     { name: 'heading', type: 'text', required: true },
     {
       name: 'items',

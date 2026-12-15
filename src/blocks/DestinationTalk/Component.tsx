@@ -3,8 +3,12 @@ import { ArrowRight } from 'lucide-react'
 import type { DestinationTalkBlock as Props } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
+import { TalkVietnam } from './TalkVietnam'
 
-export const DestinationTalkBlock: React.FC<Props> = ({ image, heading, text, links, note }) => (
+export const DestinationTalkBlock: React.FC<Props> = (props) =>
+  props.variant === 'vietnam' ? <TalkVietnam {...props} /> : <TalkStandard {...props} />
+
+const TalkStandard: React.FC<Props> = ({ image, heading, text, links, note }) => (
   <section id="talk" className="relative flex min-h-[680px] items-center overflow-hidden text-white">
     <Media fill resource={image} pictureClassName="absolute inset-0" imgClassName="object-cover" />
     <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,20,30,0.72)_0%,rgba(14,20,30,0.45)_50%,rgba(14,20,30,0.2)_100%)]" />
