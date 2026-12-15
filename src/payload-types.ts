@@ -1316,6 +1316,7 @@ export interface DestinationSeasonsBlock {
  * via the `definition` "DestinationStoriesBlock".
  */
 export interface DestinationStoriesBlock {
+  variant?: ('standard' | 'vietnam') | null;
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
@@ -2170,6 +2171,7 @@ export interface DestinationSeasonsBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationStoriesBlock_select".
  */
 export interface DestinationStoriesBlockSelect<T extends boolean = true> {
+  variant?: T;
   eyebrow?: T;
   heading?: T;
   intro?: T;

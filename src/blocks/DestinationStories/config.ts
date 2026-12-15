@@ -5,6 +5,15 @@ export const DestinationStories: Block = {
   slug: 'destinationStories',
   interfaceName: 'DestinationStoriesBlock',
   fields: [
+    {
+      name: 'variant',
+      type: 'select',
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard (picture grid)', value: 'standard' },
+        { label: 'Vietnam (row of seven panels)', value: 'vietnam' },
+      ],
+    },
     { name: 'eyebrow', type: 'text' },
     { name: 'heading', type: 'text', required: true },
     { name: 'intro', type: 'textarea' },

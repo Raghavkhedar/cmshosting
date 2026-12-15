@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 import type { DestinationStoriesBlock as Props } from '@/payload-types'
 import { Media } from '@/components/Media'
+import { StoriesVietnam } from './StoriesVietnam'
 
 // Card sizes on desktop, in order. The grid fills them in left to right.
 const sizes = [
@@ -15,7 +16,10 @@ const sizes = [
   'lg:col-span-5',
 ]
 
-export const DestinationStoriesBlock: React.FC<Props> = ({ eyebrow, heading, intro, place, planUrl, stories }) => {
+export const DestinationStoriesBlock: React.FC<Props> = (props) =>
+  props.variant === 'vietnam' ? <StoriesVietnam {...props} /> : <StoriesStandard {...props} />
+
+const StoriesStandard: React.FC<Props> = ({ eyebrow, heading, intro, place, planUrl, stories }) => {
   const [selected, setSelected] = useState(0)
   const story = stories?.[selected]
   const number = (i: number) => String(i + 1).padStart(2, '0')
