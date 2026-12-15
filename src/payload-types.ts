@@ -1315,7 +1315,11 @@ export interface DestinationMapBlock {
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
-  map: 'bali' | 'sri-lanka';
+  map: 'bali' | 'sri-lanka' | 'vietnam';
+  /**
+   * Vietnam only. Small print under the map.
+   */
+  note?: string | null;
   /**
    * Add them in the same order as the numbers on the map.
    */
@@ -1329,6 +1333,14 @@ export interface DestinationMapBlock {
         tagline?: string | null;
         description?: string | null;
         places?: string | null;
+        /**
+         * Vietnam only, e.g. 22.3°N. Shown in the list and above the name.
+         */
+        coordinates?: string | null;
+        /**
+         * Vietnam only. Separate with commas.
+         */
+        goodFor?: string | null;
         tip?: string | null;
         image: number | Media;
         id?: string | null;
@@ -2142,6 +2154,7 @@ export interface DestinationMapBlockSelect<T extends boolean = true> {
   heading?: T;
   intro?: T;
   map?: T;
+  note?: T;
   areas?:
     | T
     | {
@@ -2150,6 +2163,8 @@ export interface DestinationMapBlockSelect<T extends boolean = true> {
         tagline?: T;
         description?: T;
         places?: T;
+        coordinates?: T;
+        goodFor?: T;
         tip?: T;
         image?: T;
         id?: T;

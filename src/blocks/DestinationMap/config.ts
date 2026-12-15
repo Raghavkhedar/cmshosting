@@ -16,8 +16,10 @@ export const DestinationMap: Block = {
       options: [
         { label: 'Bali', value: 'bali' },
         { label: 'Sri Lanka', value: 'sri-lanka' },
+        { label: 'Vietnam', value: 'vietnam' },
       ],
     },
+    { name: 'note', type: 'text', admin: { description: 'Vietnam only. Small print under the map.' } },
     {
       name: 'areas',
       type: 'array',
@@ -29,6 +31,8 @@ export const DestinationMap: Block = {
         { name: 'tagline', type: 'text' },
         { name: 'description', type: 'textarea' },
         { name: 'places', type: 'text' },
+        { name: 'coordinates', type: 'text', admin: { description: 'Vietnam only, e.g. 22.3°N. Shown in the list and above the name.' } },
+        { name: 'goodFor', label: 'A good fit for', type: 'textarea', admin: { description: 'Vietnam only. Separate with commas.' } },
         { name: 'tip', label: 'Worth knowing', type: 'textarea' },
         { name: 'image', type: 'upload', relationTo: 'media', required: true },
       ],

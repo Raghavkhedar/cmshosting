@@ -5,6 +5,7 @@ import type { DestinationMapBlock as Props } from '@/payload-types'
 import { Media } from '@/components/Media'
 import { bali } from './bali'
 import { sriLanka } from './srilanka'
+import { MapVietnam } from './MapVietnam'
 
 // size of each drawing, its background colours and the area selected at first
 const maps = {
@@ -23,7 +24,10 @@ const panel =
   'rounded-[18px] border border-white/70 bg-[#F5F2EA]/85 shadow-[0_18px_40px_rgba(20,40,48,0.16)] backdrop-blur-lg'
 const label = 'text-[11px] font-bold tracking-[0.12em] uppercase'
 
-export const DestinationMapBlock: React.FC<Props> = ({ eyebrow, heading, intro, map, areas }) => {
+export const DestinationMapBlock: React.FC<Props> = (props) =>
+  props.map === 'vietnam' ? <MapVietnam {...props} /> : <MapStandard {...props} map={props.map} />
+
+const MapStandard: React.FC<Omit<Props, 'map'> & { map: 'bali' | 'sri-lanka' }> = ({ eyebrow, heading, intro, map, areas }) => {
   const { base, zones, width, height, start, section, stage } = maps[map]
   const [selected, setSelected] = useState(start)
   const tall = height > width
