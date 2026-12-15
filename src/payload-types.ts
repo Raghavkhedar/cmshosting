@@ -869,6 +869,19 @@ export interface DestinationHeroBlock {
  * via the `definition` "DestinationIntroBlock".
  */
 export interface DestinationIntroBlock {
+  variant?: ('standard' | 'vietnam') | null;
+  /**
+   * Vietnam layout only. Where the photo was taken, e.g. Ninh Binh.
+   */
+  place?: string | null;
+  /**
+   * Vietnam layout only, e.g. 20.2°N · 105.9°E
+   */
+  coordinates?: string | null;
+  /**
+   * Vietnam layout only. Reads along the ruler beside the outline, e.g. ≈ 1,650 KM.
+   */
+  outlineNote?: string | null;
   eyebrow?: string | null;
   heading: string;
   /**
@@ -1780,6 +1793,10 @@ export interface DestinationHeroBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationIntroBlock_select".
  */
 export interface DestinationIntroBlockSelect<T extends boolean = true> {
+  variant?: T;
+  place?: T;
+  coordinates?: T;
+  outlineNote?: T;
   eyebrow?: T;
   heading?: T;
   body?: T;

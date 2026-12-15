@@ -1,8 +1,12 @@
 import React from 'react'
 import type { DestinationIntroBlock as Props } from '@/payload-types'
 import { Media } from '@/components/Media'
+import { IntroVietnam } from './IntroVietnam'
 
-export const DestinationIntroBlock: React.FC<Props> = ({
+export const DestinationIntroBlock: React.FC<Props> = (props) =>
+  props.variant === 'vietnam' ? <IntroVietnam {...props} /> : <IntroStandard {...props} />
+
+const IntroStandard: React.FC<Props> = ({
   eyebrow, heading, body, image, imageLabel, factsTitle, factsNote, facts,
 }) => (
   <section id="intro" className="pb-[104px]">
