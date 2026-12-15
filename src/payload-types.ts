@@ -233,7 +233,7 @@ export interface Page {
   /**
    * Sets the accent colours of the page.
    */
-  destination?: ('bali' | 'sri-lanka') | null;
+  destination?: ('bali' | 'sri-lanka' | 'vietnam') | null;
   publishedAt?: string | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
@@ -830,6 +830,36 @@ export interface DestinationHeroBlock {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Optional. A row of small photos along the bottom of the hero, e.g. the regions from north to south.
+   */
+  strip?:
+    | {
+        image: number | Media;
+        /**
+         * e.g. 01 · 22.3°N
+         */
+        detail?: string | null;
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * e.g. NORTH. Label at the start of the strip.
+   */
+  stripStart?: string | null;
+  /**
+   * e.g. SOUTH. Label at the end of the strip.
+   */
+  stripEnd?: string | null;
+  /**
+   * Optional. Top of the vertical scale on the right, e.g. 22°N.
+   */
+  axisTop?: string | null;
+  /**
+   * Optional. Bottom of the vertical scale, e.g. 8°N.
+   */
+  axisBottom?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'destinationHero';
@@ -1730,6 +1760,18 @@ export interface DestinationHeroBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  strip?:
+    | T
+    | {
+        image?: T;
+        detail?: T;
+        name?: T;
+        id?: T;
+      };
+  stripStart?: T;
+  stripEnd?: T;
+  axisTop?: T;
+  axisBottom?: T;
   id?: T;
   blockName?: T;
 }
