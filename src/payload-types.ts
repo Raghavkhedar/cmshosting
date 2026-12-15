@@ -1051,8 +1051,16 @@ export interface DestinationJudeBlock {
   /**
    * Which sample itinerary the picture shows.
    */
-  mockup?: ('bali' | 'sri-lanka') | null;
+  mockup?: ('bali' | 'sri-lanka' | 'vietnam') | null;
   eyebrow?: string | null;
+  /**
+   * Vietnam only. Shown above the heading with the coordinates, instead of the eyebrow.
+   */
+  place?: string | null;
+  /**
+   * Vietnam only, e.g. 20.9°N · 107.1°E.
+   */
+  coordinates?: string | null;
   heading: string;
   body?: string | null;
   steps?:
@@ -1084,6 +1092,17 @@ export interface DestinationJudeBlock {
     | null;
   image: number | Media;
   caption?: string | null;
+  /**
+   * Vietnam only. The four stops of the sample itinerary, with a small photo each.
+   */
+  stops?:
+    | {
+        name: string;
+        note?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'destinationJude';
@@ -1958,6 +1977,8 @@ export interface DestinationPlanBlockSelect<T extends boolean = true> {
 export interface DestinationJudeBlockSelect<T extends boolean = true> {
   mockup?: T;
   eyebrow?: T;
+  place?: T;
+  coordinates?: T;
   heading?: T;
   body?: T;
   steps?:
@@ -1983,6 +2004,14 @@ export interface DestinationJudeBlockSelect<T extends boolean = true> {
       };
   image?: T;
   caption?: T;
+  stops?:
+    | T
+    | {
+        name?: T;
+        note?: T;
+        image?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
