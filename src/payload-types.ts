@@ -925,6 +925,7 @@ export interface DestinationNavBlock {
  * via the `definition` "DestinationRegionsBlock".
  */
 export interface DestinationRegionsBlock {
+  variant?: ('standard' | 'vietnam') | null;
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
@@ -933,13 +934,23 @@ export interface DestinationRegionsBlock {
         name: string;
         tagline?: string | null;
         places?: string | null;
+        /**
+         * Vietnam layout only, e.g. 22.3°N · 103.8°E
+         */
+        coordinates?: string | null;
         description?: string | null;
         category?: ('coast' | 'heritage' | 'highlands' | 'tea' | 'wild') | null;
+        /**
+         * Vietnam layout: separate with commas, e.g. Road trips, Trekking.
+         */
         goodFor?: string | null;
         image: number | Media;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Vietnam layout: sits beside regions 03 and 04.
+   */
   note?: string | null;
   id?: string | null;
   blockName?: string | null;
@@ -1835,6 +1846,7 @@ export interface DestinationNavBlockSelect<T extends boolean = true> {
  * via the `definition` "DestinationRegionsBlock_select".
  */
 export interface DestinationRegionsBlockSelect<T extends boolean = true> {
+  variant?: T;
   eyebrow?: T;
   heading?: T;
   intro?: T;
@@ -1844,6 +1856,7 @@ export interface DestinationRegionsBlockSelect<T extends boolean = true> {
         name?: T;
         tagline?: T;
         places?: T;
+        coordinates?: T;
         description?: T;
         category?: T;
         goodFor?: T;

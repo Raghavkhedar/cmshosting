@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import type { DestinationRegionsBlock as Props } from '@/payload-types'
 import { Media } from '@/components/Media'
 import { RegionTiles } from './RegionTiles'
+import { RegionsVietnam } from './RegionsVietnam'
 
 // which regions (by position) go in which column
 const columns = [
@@ -13,7 +14,7 @@ const columns = [
 const heights = ['lg:h-[440px]', 'lg:h-[600px]', 'lg:h-[330px]', 'lg:h-[470px]', 'lg:h-[400px]', 'lg:h-[330px]']
 const number = (i: number) => String(i + 1).padStart(2, '0')
 
-export const DestinationRegionsBlock: React.FC<Props> = ({ eyebrow, heading, intro, regions, note }) => (
+export const DestinationRegionsBlock: React.FC<Props> = ({ eyebrow, heading, intro, regions, note, variant }) => (
   <section id="regions" className="bg-sand pt-[104px] pb-28">
     <div className="mx-auto max-w-[1440px] px-[clamp(20px,5vw,72px)]">
       <div className="mb-16 grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -24,7 +25,9 @@ export const DestinationRegionsBlock: React.FC<Props> = ({ eyebrow, heading, int
         <p className="leading-relaxed whitespace-pre-line text-graphite lg:col-span-5 lg:col-start-8">{intro}</p>
       </div>
 
-      {regions?.some((region) => region.category) ? (
+      {variant === 'vietnam' ? (
+        <RegionsVietnam regions={regions} note={note} />
+      ) : regions?.some((region) => region.category) ? (
         <RegionTiles regions={regions} />
       ) : (
         <>
@@ -84,7 +87,7 @@ export const DestinationRegionsBlock: React.FC<Props> = ({ eyebrow, heading, int
         </>
       )}
 
-      {note && <p className="mt-20 max-w-[820px] border-t border-charcoal/15 pt-7 text-xl leading-normal font-medium">{note}</p>}
+      {note && variant !== 'vietnam' && <p className="mt-20 max-w-[820px] border-t border-charcoal/15 pt-7 text-xl leading-normal font-medium">{note}</p>}
     </div>
   </section>
 )
