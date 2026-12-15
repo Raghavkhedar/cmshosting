@@ -6,6 +6,7 @@ import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 import { RoutesSriLanka } from './RoutesSriLanka'
+import { RoutesVietnam } from './RoutesVietnam'
 
 export const DestinationRoutesBlock: React.FC<Props> = ({ eyebrow, heading, intro, routes, note, variant }) => (
   <section id="routes" className="pt-28 pb-[104px]">
@@ -20,6 +21,8 @@ export const DestinationRoutesBlock: React.FC<Props> = ({ eyebrow, heading, intr
 
       {variant === 'sri-lanka' ? (
         <RoutesSriLanka routes={routes} note={note} />
+      ) : variant === 'vietnam' ? (
+        <RoutesVietnam routes={routes} />
       ) : (
       <div className="grid gap-6 lg:grid-cols-2">
         {routes?.map((route, i) => {

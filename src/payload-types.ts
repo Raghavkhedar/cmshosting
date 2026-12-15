@@ -1115,7 +1115,7 @@ export interface DestinationRoutesBlock {
   /**
    * Which card layout to use.
    */
-  variant?: ('bali' | 'sri-lanka') | null;
+  variant?: ('bali' | 'sri-lanka' | 'vietnam') | null;
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
@@ -1134,7 +1134,18 @@ export interface DestinationRoutesBlock {
               id?: string | null;
             }[]
           | null;
-        map: number | Media;
+        /**
+         * Vietnam only. The number after "Route idea", e.g. 04.
+         */
+        idea?: string | null;
+        /**
+         * Vietnam only. Small label top right, e.g. Mountain.
+         */
+        kind?: string | null;
+        /**
+         * Not used by the Vietnam layout, which has its own maps.
+         */
+        map?: (number | null) | Media;
         images?: (number | Media)[] | null;
         links?:
           | {
@@ -2037,6 +2048,8 @@ export interface DestinationRoutesBlockSelect<T extends boolean = true> {
               tag?: T;
               id?: T;
             };
+        idea?: T;
+        kind?: T;
         map?: T;
         images?: T;
         links?:

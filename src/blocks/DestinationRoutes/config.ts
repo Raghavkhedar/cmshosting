@@ -12,6 +12,7 @@ export const DestinationRoutes: Block = {
       options: [
         { label: 'Bali', value: 'bali' },
         { label: 'Sri Lanka', value: 'sri-lanka' },
+        { label: 'Vietnam', value: 'vietnam' },
       ],
       admin: { description: 'Which card layout to use.' },
     },
@@ -32,7 +33,9 @@ export const DestinationRoutes: Block = {
           admin: { description: 'Optional. Small labels under the description, e.g. Heritage.' },
           fields: [{ name: 'tag', type: 'text', required: true }],
         },
-        { name: 'map', type: 'upload', relationTo: 'media', required: true },
+        { name: 'idea', type: 'text', admin: { description: 'Vietnam only. The number after "Route idea", e.g. 04.' } },
+        { name: 'kind', type: 'text', admin: { description: 'Vietnam only. Small label top right, e.g. Mountain.' } },
+        { name: 'map', type: 'upload', relationTo: 'media', admin: { description: 'Not used by the Vietnam layout, which has its own maps.' } },
         { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, maxRows: 2 },
         linkGroup({ appearances: false, overrides: { maxRows: 1 } }),
       ],
