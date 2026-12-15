@@ -14,6 +14,14 @@ import { DestinationWhy } from '@/blocks/DestinationWhy/config';
 import { DestinationSeasons } from '@/blocks/DestinationSeasons/config'
 import { DestinationStories } from '@/blocks/DestinationStories/config'
 import { DestinationMap } from '@/blocks/DestinationMap/config'
+import { HomeHero } from '@/blocks/HomeHero/config'
+import { HomeStart } from '@/blocks/HomeStart/config'
+import { HomeDestinations } from '@/blocks/HomeDestinations/config'
+import { HomeSevenStories } from '@/blocks/HomeSevenStories/config'
+import { HomeIntelligence } from '@/blocks/HomeIntelligence/config'
+import { HomeWay } from '@/blocks/HomeWay/config'
+import { HomeJude } from '@/blocks/HomeJude/config'
+import { HomeClosing } from '@/blocks/HomeClosing/config'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
@@ -87,7 +95,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero, DestinationIntro, DestinationNav, DestinationRegions, DestinationFaqs, DestinationTalk, DestinationPlan, DestinationJude, DestinationRoutes, DestinationGuide, DestinationWhy, DestinationSeasons, DestinationStories, DestinationMap],
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, DestinationHero, DestinationIntro, DestinationNav, DestinationRegions, DestinationFaqs, DestinationTalk, DestinationPlan, DestinationJude, DestinationRoutes, DestinationGuide, DestinationWhy, DestinationSeasons, DestinationStories, DestinationMap, HomeHero, HomeStart, HomeDestinations, HomeSevenStories, HomeIntelligence, HomeWay, HomeJude, HomeClosing],
               required: true,
               admin: {
                 initCollapsed: true,

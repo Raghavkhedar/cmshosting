@@ -23,7 +23,7 @@ export const Header: GlobalConfig = {
         },
       ],
       // maxRows, admin : keep as they are
-      maxRows: 6,
+      maxRows: 7,
       admin: {
         initCollapsed: true,
         components: {

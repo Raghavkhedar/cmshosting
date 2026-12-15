@@ -16,6 +16,14 @@ import { DestinationWhyBlock } from '@/blocks/DestinationWhy/Component'
 import { DestinationSeasonsBlock } from '@/blocks/DestinationSeasons/Component'
 import { DestinationStoriesBlock } from '@/blocks/DestinationStories/Component'
 import { DestinationMapBlock } from '@/blocks/DestinationMap/Component'
+import { HomeHeroBlock } from '@/blocks/HomeHero/Component'
+import { HomeStartBlock } from '@/blocks/HomeStart/Component'
+import { HomeDestinationsBlock } from '@/blocks/HomeDestinations/Component'
+import { HomeSevenStoriesBlock } from '@/blocks/HomeSevenStories/Component'
+import { HomeIntelligenceBlock } from '@/blocks/HomeIntelligence/Component'
+import { HomeWayBlock } from '@/blocks/HomeWay/Component'
+import { HomeJudeBlock } from '@/blocks/HomeJude/Component'
+import { HomeClosingBlock } from '@/blocks/HomeClosing/Component'
 
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
@@ -43,6 +51,14 @@ const blockComponents = {
   destinationSeasons: DestinationSeasonsBlock,
   destinationStories: DestinationStoriesBlock,
    destinationMap: DestinationMapBlock,
+  homeHero: HomeHeroBlock,
+  homeStart: HomeStartBlock,
+  homeDestinations: HomeDestinationsBlock,
+  homeSevenStories: HomeSevenStoriesBlock,
+  homeIntelligence: HomeIntelligenceBlock,
+  homeWay: HomeWayBlock,
+  homeJude: HomeJudeBlock,
+  homeClosing: HomeClosingBlock,
 }
 
 export const RenderBlocks: React.FC<{

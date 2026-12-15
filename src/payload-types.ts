@@ -221,6 +221,14 @@ export interface Page {
     | DestinationSeasonsBlock
     | DestinationStoriesBlock
     | DestinationMapBlock
+    | HomeHeroBlock
+    | HomeStartBlock
+    | HomeDestinationsBlock
+    | HomeSevenStoriesBlock
+    | HomeIntelligenceBlock
+    | HomeWayBlock
+    | HomeJudeBlock
+    | HomeClosingBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1440,6 +1448,346 @@ export interface DestinationMapBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeHeroBlock".
+ */
+export interface HomeHeroBlock {
+  heading: string;
+  headingBold?: string | null;
+  /**
+   * The first is the white button, the second the outlined one.
+   */
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  facts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * One photo per destination. The first is shown first. Visitors switch with the numbered list.
+   */
+  slides?:
+    | {
+        label: string;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeStartBlock".
+ */
+export interface HomeStartBlock {
+  eyebrow?: string | null;
+  cards?:
+    | {
+        title: string;
+        text?: string | null;
+        image: number | Media;
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  orText?: string | null;
+  cta: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeStart';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeDestinationsBlock".
+ */
+export interface HomeDestinationsBlock {
+  heading: string;
+  headingBold?: string | null;
+  intro?: string | null;
+  /**
+   * Open destinations. Their photos get different heights, in this order.
+   */
+  cards?:
+    | {
+        name: string;
+        text?: string | null;
+        image: number | Media;
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  soonLabel?: string | null;
+  soon?:
+    | {
+        name: string;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeDestinations';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeSevenStoriesBlock".
+ */
+export interface HomeSevenStoriesBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingBold?: string | null;
+  intro?: string | null;
+  /**
+   * Seven tiles. The tile sizes follow the order, so keep it at seven.
+   */
+  tiles?:
+    | {
+        title: string;
+        text?: string | null;
+        image: number | Media;
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeSevenStories';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeIntelligenceBlock".
+ */
+export interface HomeIntelligenceBlock {
+  heading: string;
+  headingBold?: string | null;
+  eyebrow?: string | null;
+  tabs?:
+    | {
+        name: string;
+        map: 'vietnam' | 'bali' | 'sri-lanka';
+        title: string;
+        /**
+         * The numbers are the pins on the map, e.g. "1, 2".
+         */
+        rows?:
+          | {
+              label: string;
+              places: string;
+              pins?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        note?: string | null;
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeIntelligence';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeWayBlock".
+ */
+export interface HomeWayBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingBold?: string | null;
+  steps?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  image: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeWay';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeJudeBlock".
+ */
+export interface HomeJudeBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingBold?: string | null;
+  body?: string | null;
+  /**
+   * What Jude helps with. Leave empty until it is confirmed.
+   */
+  points?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Soft background photo behind the phone.
+   */
+  image: number | Media;
+  /**
+   * Jude's first chat bubble.
+   */
+  greeting?: string | null;
+  inputPlaceholder?: string | null;
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeJude';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeClosingBlock".
+ */
+export interface HomeClosingBlock {
+  heading: string;
+  headingBold?: string | null;
+  text?: string | null;
+  /**
+   * The first is the white button, the second the outlined one.
+   */
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  image: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeClosing';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1760,6 +2108,14 @@ export interface PagesSelect<T extends boolean = true> {
         destinationSeasons?: T | DestinationSeasonsBlockSelect<T>;
         destinationStories?: T | DestinationStoriesBlockSelect<T>;
         destinationMap?: T | DestinationMapBlockSelect<T>;
+        homeHero?: T | HomeHeroBlockSelect<T>;
+        homeStart?: T | HomeStartBlockSelect<T>;
+        homeDestinations?: T | HomeDestinationsBlockSelect<T>;
+        homeSevenStories?: T | HomeSevenStoriesBlockSelect<T>;
+        homeIntelligence?: T | HomeIntelligenceBlockSelect<T>;
+        homeWay?: T | HomeWayBlockSelect<T>;
+        homeJude?: T | HomeJudeBlockSelect<T>;
+        homeClosing?: T | HomeClosingBlockSelect<T>;
       };
   meta?:
     | T
@@ -2291,6 +2647,263 @@ export interface DestinationMapBlockSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeHeroBlock_select".
+ */
+export interface HomeHeroBlockSelect<T extends boolean = true> {
+  heading?: T;
+  headingBold?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  slides?:
+    | T
+    | {
+        label?: T;
+        image?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeStartBlock_select".
+ */
+export interface HomeStartBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  cards?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  orText?: T;
+  cta?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeDestinationsBlock_select".
+ */
+export interface HomeDestinationsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  headingBold?: T;
+  intro?: T;
+  cards?:
+    | T
+    | {
+        name?: T;
+        text?: T;
+        image?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  soonLabel?: T;
+  soon?:
+    | T
+    | {
+        name?: T;
+        image?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeSevenStoriesBlock_select".
+ */
+export interface HomeSevenStoriesBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingBold?: T;
+  intro?: T;
+  tiles?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeIntelligenceBlock_select".
+ */
+export interface HomeIntelligenceBlockSelect<T extends boolean = true> {
+  heading?: T;
+  headingBold?: T;
+  eyebrow?: T;
+  tabs?:
+    | T
+    | {
+        name?: T;
+        map?: T;
+        title?: T;
+        rows?:
+          | T
+          | {
+              label?: T;
+              places?: T;
+              pins?: T;
+              id?: T;
+            };
+        note?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeWayBlock_select".
+ */
+export interface HomeWayBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingBold?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeJudeBlock_select".
+ */
+export interface HomeJudeBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingBold?: T;
+  body?: T;
+  points?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  image?: T;
+  greeting?: T;
+  inputPlaceholder?: T;
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeClosingBlock_select".
+ */
+export interface HomeClosingBlockSelect<T extends boolean = true> {
+  heading?: T;
+  headingBold?: T;
+  text?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  image?: T;
   id?: T;
   blockName?: T;
 }
