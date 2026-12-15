@@ -10,6 +10,8 @@ import { Logo } from '@/components/Logo/Logo'
 export const HeaderClient: React.FC<{ data: Header }> = ({ data }) => {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  // index of a dropdown the visitor just chose from; keeps it shut until the mouse leaves
+  const [closedMenu, setClosedMenu] = useState<number | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -35,11 +37,21 @@ export const HeaderClient: React.FC<{ data: Header }> = ({ data }) => {
         <nav aria-label="Primary" className="hidden gap-[clamp(18px,2.6vw,40px)] text-[15px] font-medium min-[1060px]:flex">
           {navItems.map(({ link, dropdown }, i) =>
             dropdown?.length ? (
-              <div key={i} className="group relative flex items-center gap-1">
+              <div key={i} className="group relative flex items-center gap-1" onMouseLeave={() => setClosedMenu(null)}>
                 <CMSLink {...link} appearance="inline" />
                 <ChevronDown aria-hidden="true" className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
                 {/* the padding keeps the menu open while the mouse moves down to it */}
-                <div className="invisible absolute top-full left-0 pt-4 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div
+                  onClick={() => {
+                    setClosedMenu(i)
+                    ;(document.activeElement as HTMLElement | null)?.blur()
+                  }}
+                  className={`absolute top-full left-0 pt-4 transition-all ${
+                    closedMenu === i
+                      ? 'invisible opacity-0'
+                      : 'invisible opacity-0 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100'
+                  }`}
+                >
                   <div className="flex min-w-52 flex-col rounded-2xl bg-paper p-2 text-charcoal shadow-xl">
                     {dropdown.map((item) => (
                       <CMSLink key={item.id} {...item.link} appearance="inline" className="rounded-[10px] px-3.5 py-2.5 whitespace-nowrap hover:bg-brand/10" />
